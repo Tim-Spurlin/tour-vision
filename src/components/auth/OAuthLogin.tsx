@@ -97,11 +97,11 @@ const OAuthLogin: React.FC = () => {
 
     try {
       // Check artist profile and OAuth tokens
-      const { data: artist } = await (supabase as any)
+      const { data: artist } = await supabase
         .from('artists')
         .select('*')
         .eq('user_id', user.id)
-        .single();
+        .maybeSingle();
 
       if (artist) {
         setProviders(prev => prev.map(provider => ({
@@ -138,7 +138,7 @@ const OAuthLogin: React.FC = () => {
       }
 
       // Create or update artist profile
-      const { error: upsertError } = await (supabase as any)
+      const { error: upsertError } = await supabase
         .from('artists')
         .upsert({
           user_id: user?.id || 'temp-id',
@@ -180,7 +180,7 @@ const OAuthLogin: React.FC = () => {
     if (!user) return;
 
     try {
-      const { error } = await (supabase as any)
+      const { error } = await supabase
         .from('artists')
         .update({
           [`${providerId}_token`]: null,

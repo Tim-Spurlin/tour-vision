@@ -14,7 +14,152 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      artists: {
+        Row: {
+          apple_refresh_token: string | null
+          apple_token: string | null
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          email: string
+          id: string
+          last_activity: string | null
+          name: string
+          platforms: Json | null
+          settings: Json | null
+          soundcloud_refresh_token: string | null
+          soundcloud_token: string | null
+          spotify_refresh_token: string | null
+          spotify_token: string | null
+          subscription_expires_at: string | null
+          subscription_status: string | null
+          subscription_tier: string | null
+          updated_at: string
+          user_id: string
+          website_url: string | null
+          youtube_refresh_token: string | null
+          youtube_token: string | null
+        }
+        Insert: {
+          apple_refresh_token?: string | null
+          apple_token?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          last_activity?: string | null
+          name: string
+          platforms?: Json | null
+          settings?: Json | null
+          soundcloud_refresh_token?: string | null
+          soundcloud_token?: string | null
+          spotify_refresh_token?: string | null
+          spotify_token?: string | null
+          subscription_expires_at?: string | null
+          subscription_status?: string | null
+          subscription_tier?: string | null
+          updated_at?: string
+          user_id: string
+          website_url?: string | null
+          youtube_refresh_token?: string | null
+          youtube_token?: string | null
+        }
+        Update: {
+          apple_refresh_token?: string | null
+          apple_token?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          last_activity?: string | null
+          name?: string
+          platforms?: Json | null
+          settings?: Json | null
+          soundcloud_refresh_token?: string | null
+          soundcloud_token?: string | null
+          spotify_refresh_token?: string | null
+          spotify_token?: string | null
+          subscription_expires_at?: string | null
+          subscription_status?: string | null
+          subscription_tier?: string | null
+          updated_at?: string
+          user_id?: string
+          website_url?: string | null
+          youtube_refresh_token?: string | null
+          youtube_token?: string | null
+        }
+        Relationships: []
+      }
+      fans: {
+        Row: {
+          activity_log: Json | null
+          artist_id: string
+          city: string | null
+          country: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          interest_score: number | null
+          last_activity: string | null
+          last_sweep: string | null
+          metrics: Json | null
+          obsess_prob: number | null
+          show_up_prob: number | null
+          timezone: string | null
+          updated_at: string
+          urn: string
+          username: string | null
+        }
+        Insert: {
+          activity_log?: Json | null
+          artist_id: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          interest_score?: number | null
+          last_activity?: string | null
+          last_sweep?: string | null
+          metrics?: Json | null
+          obsess_prob?: number | null
+          show_up_prob?: number | null
+          timezone?: string | null
+          updated_at?: string
+          urn: string
+          username?: string | null
+        }
+        Update: {
+          activity_log?: Json | null
+          artist_id?: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          interest_score?: number | null
+          last_activity?: string | null
+          last_sweep?: string | null
+          metrics?: Json | null
+          obsess_prob?: number | null
+          show_up_prob?: number | null
+          timezone?: string | null
+          updated_at?: string
+          urn?: string
+          username?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fans_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { toast } from '@/components/ui/use-toast';
-import { Artist, Fan } from '@/types/database';
+import type { Artist, Fan } from '@/types/database';
 import { 
   Music, 
   Users, 
@@ -65,23 +65,23 @@ const Index = () => {
 
     try {
       // Load artist profile
-      const { data: artistData } = await (supabase as any)
+      const { data: artistData } = await supabase
         .from('artists')
         .select('*')
         .eq('user_id', user.id)
-        .single();
+        .maybeSingle();
 
       if (artistData) {
         setArtist(artistData);
         
         // Load fans data
-        const { data: fansData } = await (supabase as any)
+        const { data: fansData } = await supabase
           .from('fans')
           .select('*')
           .eq('artist_id', artistData.id)
           .limit(100);
 
-        setFans(fansData || []);
+        setFans((fansData || []) as Fan[]);
       }
     } catch (error) {
       console.error('Data loading error:', error);
@@ -114,7 +114,7 @@ const Index = () => {
         show_up_prob: Math.random()
       }));
 
-      const { error } = await (supabase as any)
+      const { error } = await supabase
         .from('fans')
         .insert(sampleFans);
 

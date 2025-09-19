@@ -35,7 +35,7 @@ export interface Fan {
   country?: string;
   timezone?: string;
   metrics?: any;
-  activity_log?: any[];
+  activity_log?: any;
   last_activity?: string;
   last_sweep?: string;
   interest_score?: number;
