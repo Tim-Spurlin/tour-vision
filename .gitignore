@@ -7,10 +7,41 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
 dist
 dist-ssr
 *.local
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Temporary files
+/tmp
+*.tmp
+*.temp
+.cache
+
+# Build artifacts
+build/
+coverage/
+.nyc_output
+
+# ML Models and Data
+models/
+*.model
+*.pkl
+*.h5
+*.pb
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +53,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Supabase
+.supabase/
