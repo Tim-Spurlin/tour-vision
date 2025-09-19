@@ -1,73 +1,183 @@
-# Welcome to your Lovable project
+# Tour Vision - AI-Powered Concert Planning Platform
 
-## Project info
+**Tour Vision** is an advanced AI-powered concert planning and tour management platform designed for artists, managers, and music industry professionals. It combines machine learning analytics, real-time fan insights, and intelligent optimization to revolutionize how concerts and tours are planned and executed.
 
-**URL**: https://lovable.dev/projects/967bf177-f86d-4a30-a556-8ce939f4d4a4
+## 🎯 Key Features
 
-## How can I edit this code?
+### 🤖 ML Analytics & Insights
+- **Advanced Fan Profiling**: ML-driven analysis of fan behavior and engagement patterns
+- **Predictive Modeling**: AI algorithms predict fan attendance likelihood and concert success
+- **Interest Scoring**: Sophisticated interest analysis using embeddings and neural networks
+- **Bayesian Confidence Metrics**: Statistical confidence intervals for all predictions
 
-There are several ways of editing your application.
+### 🔍 Hybrid Search System
+- **Multi-Platform Fan Search**: Search across SoundCloud, Spotify, YouTube, and Apple Music
+- **Semantic Search**: AI-powered search using vector embeddings
+- **Real-time Filtering**: Advanced filtering by location, engagement, and interest scores
 
-**Use Lovable**
+### 🔐 OAuth Integration
+- **SoundCloud**: Access followers, track activities, and comments
+- **Spotify for Artists**: Listener data and fan insights
+- **YouTube Music**: Analytics for views, plays, and channel metrics
+- **Apple Music**: MusicKit integration for catalog data
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/967bf177-f86d-4a30-a556-8ce939f4d4a4) and start prompting.
+### 📊 Concert Planning & Optimization
+- **Venue Selection**: AI-powered venue recommendations based on fan locations
+- **Tour Route Optimization**: Intelligent routing using geographic fan distribution
+- **Revenue Forecasting**: ML-driven revenue and attendance predictions
+- **Marketing Campaign Optimization**: AI-optimized ad targeting and budget allocation
 
-Changes made via Lovable will be committed automatically to this repo.
+### 🎨 Marketing Intelligence
+- **Automated Campaign Creation**: AI-generated marketing campaigns
+- **Demographic Targeting**: Advanced audience segmentation
+- **Creative Optimization**: ML-driven creative performance analysis
+- **ROI Tracking**: Real-time campaign performance monitoring
 
-**Use your preferred IDE**
+## 🛠 Technology Stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Frontend
+- **React 18** - Modern React with hooks and concurrent features
+- **TypeScript** - Type-safe JavaScript development
+- **Vite** - Lightning-fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **shadcn/ui** - High-quality, accessible React components
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Backend & Database
+- **Supabase** - Backend-as-a-Service with PostgreSQL
+- **PostgREST** - Auto-generated REST API
+- **TimescaleDB** - Time-series data optimization
+- **Row Level Security** - Built-in authentication and authorization
 
-Follow these steps:
+### Machine Learning & Analytics
+- **TensorFlow.js** - Client-side ML inference
+- **Hugging Face Transformers** - NLP and embedding models
+- **Vector Embeddings** - Semantic similarity and search
+- **Cytoscape.js** - Graph visualization for fan networks
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Data Visualization
+- **Recharts** - React charting library
+- **Leaflet** - Interactive maps for geographic analysis
+- **D3.js** - Advanced data visualizations
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🚀 Getting Started
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Prerequisites
+- Node.js 18+ ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating))
+- npm or yarn package manager
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Tim-Spurlin/tour-vision.git
+   cd tour-vision
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your Supabase credentials and OAuth keys
+   ```
+
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open your browser**
+   ```
+   http://localhost:8080
+   ```
+
+### Database Setup
+
+1. **Initialize Supabase**
+   ```bash
+   npx supabase start
+   ```
+
+2. **Run migrations**
+   ```bash
+   npx supabase db reset
+   ```
+
+## 📱 Usage
+
+### For Artists
+1. **Connect Your Platforms**: Use OAuth to securely connect your music platforms
+2. **Analyze Your Fans**: View detailed analytics and ML-powered insights
+3. **Plan Your Tour**: Get AI recommendations for venues and routing
+4. **Optimize Marketing**: Create and optimize targeted marketing campaigns
+
+### For Managers
+1. **Multi-Artist Dashboard**: Manage multiple artists from one interface
+2. **Revenue Forecasting**: Get accurate predictions for tour profitability
+3. **Resource Allocation**: Optimize budget distribution across campaigns
+4. **Performance Tracking**: Monitor real-time campaign and tour metrics
+
+## 🔧 Development
+
+### Available Scripts
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run build:dev` - Build in development mode
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
+
+### Project Structure
+```
+src/
+├── components/          # React components
+│   ├── auth/           # Authentication components
+│   ├── ml/             # ML analytics components
+│   ├── search/         # Search interface components
+│   └── ui/             # Reusable UI components
+├── hooks/              # Custom React hooks
+├── integrations/       # Third-party integrations
+├── pages/              # Application pages
+└── types/              # TypeScript type definitions
 ```
 
-**Edit a file directly in GitHub**
+## 🚀 Deployment
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Lovable Platform (Recommended)
+1. Visit the [Lovable Project](https://lovable.dev/projects/967bf177-f86d-4a30-a556-8ce939f4d4a4)
+2. Click Share → Publish
+3. Your application will be deployed instantly
 
-**Use GitHub Codespaces**
+### Custom Domain
+To connect a custom domain:
+1. Navigate to Project > Settings > Domains
+2. Click "Connect Domain"
+3. Follow the DNS configuration instructions
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+For more details: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
 
-## What technologies are used for this project?
+## 🤝 Contributing
 
-This project is built with:
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📄 License
 
-## How can I deploy this project?
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-Simply open [Lovable](https://lovable.dev/projects/967bf177-f86d-4a30-a556-8ce939f4d4a4) and click on Share -> Publish.
+## 🆘 Support
 
-## Can I connect a custom domain to my Lovable project?
+- 📧 Email: support@tour-vision.com
+- 🐛 Issues: [GitHub Issues](https://github.com/Tim-Spurlin/tour-vision/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/Tim-Spurlin/tour-vision/discussions)
 
-Yes, you can!
+## 🙏 Acknowledgments
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- Built with [Lovable](https://lovable.dev) - AI-powered development platform
+- Powered by [Supabase](https://supabase.com) - The open source Firebase alternative
+- UI components by [shadcn/ui](https://ui.shadcn.com) - Beautifully designed components
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+---
+
+**🎵 Revolutionize your concert planning with AI-powered insights and data-driven decisions.**
