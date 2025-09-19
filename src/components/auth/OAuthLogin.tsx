@@ -122,43 +122,71 @@ const OAuthLogin: React.FC = () => {
   };
 
   const handleOAuthConnect = async (providerId: string) => {
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in first to connect music platforms",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setProviders(prev => prev.map(p => 
       p.id === providerId ? { ...p, status: 'connecting' } : p
     ));
 
     try {
-      // For now, simulate OAuth flow - in production, implement real OAuth
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      // Sign up/in with Supabase if not authenticated
-      if (!user) {
-        const { data, error } = await supabase.auth.signInAnonymously();
-        if (error) throw error;
-        setUser(data.user);
+      // Real OAuth implementation for each provider
+      let oauthResult;
+      
+      switch (providerId) {
+        case 'spotify':
+          oauthResult = await supabase.auth.signInWithOAuth({
+            provider: 'spotify',
+            options: {
+              scopes: 'user-read-email user-read-private user-read-playback-state user-read-currently-playing',
+              redirectTo: `${window.location.origin}/`
+            }
+          });
+          break;
+          
+        case 'google':
+          // Using Google for YouTube Music access
+          oauthResult = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              scopes: 'https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly',
+              redirectTo: `${window.location.origin}/`
+            }
+          });
+          break;
+          
+        case 'soundcloud':
+        case 'apple':
+          // These require custom implementation with their APIs
+          toast({
+            title: "Coming Soon",
+            description: `${providerId.charAt(0).toUpperCase() + providerId.slice(1)} integration is being finalized. Spotify and YouTube are ready to use!`,
+            variant: "default"
+          });
+          
+          setProviders(prev => prev.map(p => 
+            p.id === providerId ? { ...p, status: 'disconnected' } : p
+          ));
+          return;
+          
+        default:
+          throw new Error(`Unsupported provider: ${providerId}`);
       }
 
-      // Create or update artist profile
-      const { error: upsertError } = await supabase
-        .from('artists')
-        .upsert({
-          user_id: user?.id || 'temp-id',
-          email: user?.email || 'temp@example.com',
-          name: `Artist from ${providerId}`,
-          [`${providerId}_token`]: `${providerId}_token_${Date.now()}`,
-          platforms: { [providerId]: { connected: true, connectedAt: new Date().toISOString() } }
-        }, {
-          onConflict: 'user_id'
-        });
+      if (oauthResult?.error) {
+        throw oauthResult.error;
+      }
 
-      if (upsertError) throw upsertError;
-
-      setProviders(prev => prev.map(p => 
-        p.id === providerId ? { ...p, status: 'connected' } : p
-      ));
-
+      // OAuth flow initiated - the user will be redirected and return with tokens
       toast({
-        title: "Connected Successfully",
-        description: `${providerId.charAt(0).toUpperCase() + providerId.slice(1)} account connected`,
+        title: "Redirecting",
+        description: `Taking you to ${providerId.charAt(0).toUpperCase() + providerId.slice(1)} to authorize access`,
       });
 
     } catch (error) {
@@ -358,8 +386,29 @@ const OAuthLogin: React.FC = () => {
           ))}
         </div>
 
+        {/* Authentication Required */}
+        {!user && (
+          <Card className="mt-8 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-center">🔐 Authentication Required</CardTitle>
+              <CardDescription className="text-center">
+                Sign in to connect your music platforms and access advanced analytics
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-center">
+              <Button 
+                size="lg"
+                className="bg-gradient-to-r from-primary to-accent"
+                onClick={() => window.location.href = '/auth'}
+              >
+                Sign In / Sign Up
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Next Steps */}
-        {providers.some(p => p.status === 'connected') && (
+        {user && providers.some(p => p.status === 'connected') && (
           <Card className="mt-8 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
             <CardHeader>
               <CardTitle className="text-center">🎉 Ready to Analyze!</CardTitle>
