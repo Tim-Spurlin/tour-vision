@@ -6,6 +6,7 @@ import { Separator } from '@/components/ui/separator';
 import { toast } from '@/components/ui/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { Music, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { Artist } from '@/types/database';
 
 interface OAuthProvider {
   id: string;
@@ -96,7 +97,7 @@ const OAuthLogin: React.FC = () => {
 
     try {
       // Check artist profile and OAuth tokens
-      const { data: artist } = await supabase
+      const { data: artist } = await (supabase as any)
         .from('artists')
         .select('*')
         .eq('user_id', user.id)
@@ -137,7 +138,7 @@ const OAuthLogin: React.FC = () => {
       }
 
       // Create or update artist profile
-      const { error: upsertError } = await supabase
+      const { error: upsertError } = await (supabase as any)
         .from('artists')
         .upsert({
           user_id: user?.id || 'temp-id',
@@ -179,7 +180,7 @@ const OAuthLogin: React.FC = () => {
     if (!user) return;
 
     try {
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('artists')
         .update({
           [`${providerId}_token`]: null,

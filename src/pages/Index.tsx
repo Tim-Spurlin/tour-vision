@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { toast } from '@/components/ui/use-toast';
+import { Artist, Fan } from '@/types/database';
 import { 
   Music, 
   Users, 
@@ -23,8 +24,8 @@ import {
 
 const Index = () => {
   const [user, setUser] = useState<any>(null);
-  const [artist, setArtist] = useState<any>(null);
-  const [fans, setFans] = useState<any[]>([]);
+  const [artist, setArtist] = useState<Artist | null>(null);
+  const [fans, setFans] = useState<Fan[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState('overview');
 
@@ -64,7 +65,7 @@ const Index = () => {
 
     try {
       // Load artist profile
-      const { data: artistData } = await supabase
+      const { data: artistData } = await (supabase as any)
         .from('artists')
         .select('*')
         .eq('user_id', user.id)
@@ -74,7 +75,7 @@ const Index = () => {
         setArtist(artistData);
         
         // Load fans data
-        const { data: fansData } = await supabase
+        const { data: fansData } = await (supabase as any)
           .from('fans')
           .select('*')
           .eq('artist_id', artistData.id)
@@ -113,7 +114,7 @@ const Index = () => {
         show_up_prob: Math.random()
       }));
 
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('fans')
         .insert(sampleFans);
 
