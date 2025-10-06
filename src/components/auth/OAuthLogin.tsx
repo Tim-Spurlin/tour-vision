@@ -25,35 +25,8 @@ const OAuthLogin: React.FC = () => {
       name: 'SoundCloud',
       icon: '🎵',
       color: 'bg-orange-500',
-      description: 'Connect to access followers, activities, and track comments',
+      description: 'Connect to access all streaming platform stats and distribution data in one place',
       scopes: ['non-expiring'],
-      status: 'disconnected'
-    },
-    {
-      id: 'spotify',
-      name: 'Spotify for Artists',
-      icon: '🎧',
-      color: 'bg-green-500', 
-      description: 'Access top tracks, listener data, and fan insights',
-      scopes: ['user-read-playback-state', 'user-read-currently-playing'],
-      status: 'disconnected'
-    },
-    {
-      id: 'youtube',
-      name: 'YouTube Music',
-      icon: '📺',
-      color: 'bg-red-500',
-      description: 'Analytics reports for views, plays, and channel metrics',
-      scopes: ['youtube.readonly', 'yt-analytics.readonly'],
-      status: 'disconnected'
-    },
-    {
-      id: 'apple',
-      name: 'Apple Music',
-      icon: '🍎',
-      color: 'bg-gray-800',
-      description: 'MusicKit access for catalog and library data',
-      scopes: ['music-library-read'],
       status: 'disconnected'
     }
   ]);
@@ -140,33 +113,11 @@ const OAuthLogin: React.FC = () => {
       let oauthResult;
       
       switch (providerId) {
-        case 'spotify':
-          oauthResult = await supabase.auth.signInWithOAuth({
-            provider: 'spotify',
-            options: {
-              scopes: 'user-read-email user-read-private user-read-playback-state user-read-currently-playing',
-              redirectTo: `${window.location.origin}/`
-            }
-          });
-          break;
-          
-        case 'google':
-          // Using Google for YouTube Music access
-          oauthResult = await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
-              scopes: 'https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly',
-              redirectTo: `${window.location.origin}/`
-            }
-          });
-          break;
-          
         case 'soundcloud':
-        case 'apple':
-          // These require custom implementation with their APIs
+          // SoundCloud requires custom implementation with their API
           toast({
             title: "Coming Soon",
-            description: `${providerId.charAt(0).toUpperCase() + providerId.slice(1)} integration is being finalized. Spotify and YouTube are ready to use!`,
+            description: "SoundCloud integration is being finalized. You'll be able to connect your account and access all your distribution stats soon!",
             variant: "default"
           });
           
@@ -298,7 +249,7 @@ const OAuthLogin: React.FC = () => {
         )}
 
         {/* OAuth Providers */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="max-w-2xl mx-auto">
           {providers.map((provider) => (
             <Card key={provider.id} className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300">
               <CardHeader>
